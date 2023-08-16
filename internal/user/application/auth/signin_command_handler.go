@@ -8,22 +8,22 @@ import (
 	"github.com/iammuho/natternet/pkg/jwt"
 )
 
-type SigninCommandHandler struct {
+type SignInCommandHandler struct {
 	ctx context.AppContext
 }
 
-func NewSigninCommandHandler(ctx context.AppContext) *SigninCommandHandler {
-	return &SigninCommandHandler{
+func NewSignInCommandHandler(ctx context.AppContext) *SignInCommandHandler {
+	return &SignInCommandHandler{
 		ctx: ctx,
 	}
 }
 
-func (s *SigninCommandHandler) Handle(req *dto.SigninReqDTO) (*jwt.JWTResponse, *errorhandler.Response) {
+func (s *SignInCommandHandler) Handle(req *dto.SignInReqDTO) (*jwt.JWTResponse, *errorhandler.Response) {
 	// Initialize the authentication domain service
 	authDomainService := services.NewAuthDomainServices(s.ctx)
 
-	// Signin the user
-	res, err := authDomainService.Signin(req)
+	// SignIn the user
+	res, err := authDomainService.SignIn(req)
 
 	if err != nil {
 		return nil, err
