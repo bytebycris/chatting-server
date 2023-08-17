@@ -27,7 +27,7 @@ func TestSignInCommandHandler_Handle(t *testing.T) {
 		expectedExpire int
 	}{
 		{
-			name:           "Successful Login",
+			name:           "Successful Signin",
 			input:          &dto.SignInReqDTO{Login: "test", Password: "123456"},
 			mockSignInResp: &values.UserValue{ID: "1"},
 			mockJwtResp:    &jwt.JWTResponse{AccessToken: "test-access-token", RefreshToken: "test-refresh-token", ExpiresIn: 123456},
@@ -80,7 +80,6 @@ func TestSignInCommandHandler_Handle(t *testing.T) {
 				if resp.AccessToken != test.expectedToken {
 					t.Errorf("Expected access token to be: %s, but got: %s", test.expectedToken, resp.AccessToken)
 				}
-
 			}
 		})
 	}
